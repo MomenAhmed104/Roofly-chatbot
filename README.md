@@ -25,15 +25,18 @@ Property search forms ask buyers to translate what they want into dropdowns and 
 A classifier routes each message to one of two LangGraph subgraphs:
 
 - **UNITS** runs a guided conversation about location, budget, bedrooms and payment plan. When enough has been said, it summarises the chat and extracts a validated JSON object of search criteria that a listings backend can query directly.
-- **RAG** answers general questions (developers, buying off-plan, market and legal topics) from a FAISS index of 2,025 chunks across 104 developer and topic documents.
+- **RAG** answers general questions (developers, buying off-plan, market and legal topics) from a FAISS index of the indexed developer and topic documents.
 
 It ships as a FastAPI service with a Streamlit front end, in English and Arabic.
+
+**Note:** the client knowledge base and the FAISS index built from it are not included in this
+public copy. `all_compounds.csv` holds a small synthetic sample, not a real catalogue.
 
 ## Features
 
 - **Conversational routing.** A `gpt-4o-mini` classifier picks UNITS or RAG per message, using recent history and the previous route so short replies like "yes" stay on the current flow.
 - **Structured extraction.** Criteria come back through OpenAI structured outputs against a Pydantic schema ([format/schemas.py](format/schemas.py)): property type, locations, bedrooms, bathrooms, price and currency, area, payment plan, finishing, delivery date and more.
-- **Entity grounding.** Developer, project and location names in the user's text are matched to a catalogue of 928 compounds ([all_compounds.csv](all_compounds.csv)) with exact and fuzzy matching before extraction, so misspelled names resolve to real ones.
+- **Entity grounding.** Developer, project and location names in the user's text are matched to a compound catalogue ([all_compounds.csv](all_compounds.csv)) with exact and fuzzy matching before extraction, so misspelled names resolve to real ones.
 - **Arabic and English.** Language is detected per message; prompts, greetings and follow-ups exist in both.
 - **Semantic-chunked retrieval.** Documents are split at embedding-similarity breakpoints, not fixed sizes, and every chunk carries its source name.
 - **Index management over HTTP.** Add a DOCX to the live index, list indexed sources, or rebuild the index from a Google Drive folder.
@@ -102,9 +105,7 @@ flowchart TD
 ├── services/
 │   ├── chain_setup.py       Structured extraction chain, entity highlighting
 │   ├── semantic_chunking.py DOCX loading and semantic chunking
-│   ├── faiss_index.py       Index build / load
-│   ├── source_doc.json      Chunked source text
-│   └── source_doc_faiss_index/   Prebuilt FAISS index
+│   └── faiss_index.py       Index build / load
 ├── format/
 │   ├── prompts.py           Classifier, conversation, summary and RAG prompts (EN/AR)
 │   └── schemas.py           Pydantic schema for extracted search criteria
@@ -131,7 +132,7 @@ pip install -r requirements.txt
 cp .env.example .env              # then fill in the two required values
 ```
 
-The repository includes a prebuilt FAISS index, so there is no indexing step before the first run.
+The knowledge base and the prebuilt FAISS index are **not** included in this public copy, so the RAG flow stays empty until you build an index from your own documents (`/upload` or `/create_vector_store_from_drive`).
 
 ### Environment variables
 
@@ -220,7 +221,7 @@ LLM output quality and retrieval relevance are not tested here.
 - **State is in process memory.** Conversation history is lost on restart and is not shared across workers. A persistent checkpointer or store is needed for multi-instance deployment.
 - **Index is loaded with pickle.** FAISS metadata is deserialised with `allow_dangerous_deserialization=True`. Only load indexes you built yourself.
 - **Single index, replaced wholesale on Drive import.** There is no versioning or rollback.
-- **Knowledge base scope.** Answers are only as good as the 104 indexed documents; there is no retrieval evaluation set yet.
+- **Knowledge base scope.** Answers are only as good as the indexed documents; there is no retrieval evaluation set yet.
 - **Dependent on OpenAI.** Chat, extraction and embeddings all call the OpenAI API, so quota exhaustion surfaces as errors on those paths.
 
 ## Status and license
