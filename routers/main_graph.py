@@ -79,13 +79,15 @@ def classify_query(state: ChatbotState) -> dict:
     # Combine the messages into one string for context.
     combined_history = "\n".join(last_messages)
     # Call the classifier LLM with the prompt and context.
-    response = classifier_llm.invoke(classifier_prompt(combined_history, last_user_message, state.get("last_chatbot", "UNITS")))
+    # The first turn arrives with last_chatbot=None, so "or" (not a .get default) is needed.
+    previous_route = state.get("last_chatbot") or "UNITS"
+    response = classifier_llm.invoke(classifier_prompt(combined_history, last_user_message, previous_route))
 
     classification = response.content.strip()
     
     # Default to the previous chatbot if the classification is not clearly "UNITS" or "RAG".
     if classification not in ["UNITS", "RAG"]:
-        classification = state.get("last_chatbot", "UNITS")
+        classification = previous_route
 
     return {"last_chatbot": classification, "bot_response": None}
 
