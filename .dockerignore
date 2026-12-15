@@ -1,0 +1,22 @@
+# Secrets: pass at runtime with --env-file or the platform's secret store
+.env
+.env.*
+temp_creds/
+*.pem
+*credentials*.json
+*service_account*.json
+
+# Local environments and tooling
+venv/
+.venv/
+__pycache__/
+*.pyc
+.coverage
+.vscode/
+.devcontainer/
+.git/
+notebooks/
+logs/
+app_logs/
+temp_uploads/
+*.zip
