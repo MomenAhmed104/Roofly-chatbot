@@ -25,7 +25,7 @@ Property search forms ask buyers to translate what they want into dropdowns and 
 A classifier routes each message to one of two LangGraph subgraphs:
 
 - **UNITS** runs a guided conversation about location, budget, bedrooms and payment plan. When enough has been said, it summarises the chat and extracts a validated JSON object of search criteria that a listings backend can query directly.
-- **RAG** answers general questions (developers, buying off-plan, market and legal topics) from a FAISS index of the indexed developer and topic documents.
+- **RAG** answers general questions (developers, buying off-plan, market and legal topics) from a FAISS index built over the developer and topic documents.
 
 It ships as a FastAPI service with a Streamlit front end, in English and Arabic.
 
