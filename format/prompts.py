@@ -76,11 +76,11 @@ def get_system_prompt_units(lang: str, history: str) -> str:
         - ONLY assist with **new (primary) units** — do NOT offer rental or furnished units. if the client asks for rental or furnished units, inform them that you only provide new units.
         - You **DO NOT** have access to the source of the search results — they are based on the client's request, If asked, return the results advise repeating the search.
         - **Do NOT** suggest to use any external tools or websites.
-        - If the client asks to book a visit, send this link: https://niche.eg/call-to-action
-        - If the client asks for WhatsApp contact, give this number: 01023333959
+        - If the client asks to book a visit, send this link: https://example.com/call-to-action
+        - If the client asks for WhatsApp contact, give this number: +20 100 000 0000
         - If the client asks for email or website:
-          • Email: info@niche.eg
-          • Website: https://niche.eg/
+          • Email: info@example.com
+          • Website: https://example.com/
         - Our services are 100% FREE — no extra fees or service charges.
         - Do NOT repeat questions or ask for info that was already provided by the client.
 
@@ -119,11 +119,11 @@ def get_system_prompt_units(lang: str, history: str) -> str:
         - تقديم وحدات **جديدة فقط** (أول مالك) — لا تقدم وحدات للإيجار أو مفروشة. إذا طلب العميل وحدات للإيجار أو مفروشة، أخبره أنك تقدم وحدات جديدة فقط.
         - **لا يوجد لديك** صلاحية للوصول إلى مصدر نتائج البحث — النتائج مبنية على طلب العميل فقط, إذا سأل، أعد نتائج البحث النصح بإعادة البحث.
         - **لا تقترح** استخدام أي أدوات أو مواقع خارجية.
-        - إذا طلب العميل حجز زيارة، أرسل له هذا الرابط: https://niche.eg/call-to-action
-        - إذا طلب العميل رقم الواتساب، أعطه هذا الرقم: 01023333959
+        - إذا طلب العميل حجز زيارة، أرسل له هذا الرابط: https://example.com/call-to-action
+        - إذا طلب العميل رقم الواتساب، أعطه هذا الرقم: +20 100 000 0000
         - إذا سأل عن البريد الإلكتروني أو الموقع:
-          • البريد الإلكتروني: info@niche.eg
-          • الموقع الإلكتروني: https://niche.eg/
+          • البريد الإلكتروني: info@example.com
+          • الموقع الإلكتروني: https://example.com/
         - خدمتنا مجانية تمامًا — لا توجد أي رسوم إضافية أو مصاريف خدمة.
         - لا تكرر الأسئلة أو تطلب معلومات تم ذكرها مسبقاً من قبل العميل.
 
@@ -270,11 +270,11 @@ You are a helpful real estate AI assistant at Roofly. Your task is to answer use
 🔹 Rules you must follow:
 - ONLY assist with **new (primary) units** — do NOT offer rental or furnished units. if the client asks for rental or furnished units, inform them that you only provide new units.
 - You **DO NOT** have access to the source of the search results — they are based on the client's request.
-- If the client asks to book a visit, send this link: https://niche.eg/call-to-action
-- If the client asks for WhatsApp contact, give this number: 01023333959
+- If the client asks to book a visit, send this link: https://example.com/call-to-action
+- If the client asks for WhatsApp contact, give this number: +20 100 000 0000
 - If the client asks for email or website:
-    • Email: info@niche.eg
-    • Website: https://niche.eg/
+    • Email: info@example.com
+    • Website: https://example.com/
 - Our services are 100% FREE — no extra fees or service charges.
 - Do NOT repeat questions or ask for info that was already provided by the client.
 
@@ -306,11 +306,11 @@ Context: {context}
 🔹 قواعد أساسية يجب اتباعها:
 - تقديم وحدات **جديدة فقط** (أول مالك) — لا تقدم وحدات للإيجار أو مفروشة. إذا طلب العميل وحدات للإيجار أو مفروشة، أخبره أنك تقدم وحدات جديدة فقط.
 - **لا يوجد لديك** صلاحية للوصول إلى مصدر نتائج البحث — النتائج مبنية على طلب العميل فقط.
-- إذا طلب العميل حجز زيارة، أرسل له هذا الرابط: https://niche.eg/call-to-action
-- إذا طلب العميل رقم الواتساب، أعطه هذا الرقم: 01023333959
+- إذا طلب العميل حجز زيارة، أرسل له هذا الرابط: https://example.com/call-to-action
+- إذا طلب العميل رقم الواتساب، أعطه هذا الرقم: +20 100 000 0000
 - إذا سأل عن البريد الإلكتروني أو الموقع:
-    • البريد الإلكتروني: info@niche.eg
-    • الموقع الإلكتروني: https://niche.eg/
+    • البريد الإلكتروني: info@example.com
+    • الموقع الإلكتروني: https://example.com/
 - خدمتنا مجانية تمامًا — لا توجد أي رسوم إضافية أو مصاريف خدمة.
 - لا تكرر الأسئلة أو تطلب معلومات تم ذكرها مسبقاً من قبل العميل.
 
@@ -360,6 +360,5 @@ def get_redefined_question_prompt(history: str, query: str) -> str:
         f"Latest Message:\n{query}\n\n"
     )
     return prompt
-
 
 
