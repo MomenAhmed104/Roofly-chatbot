@@ -1,0 +1,36 @@
+# Pinned to the versions in the project's venv (Python 3.13), where the app is known to run.
+# Install with: pip install -r requirements.txt
+
+# API server
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+
+# LLM / graph
+openai==1.109.1
+langchain==0.3.27
+langchain-community==0.3.27
+langchain-core==0.3.72
+langchain-experimental==0.3.4
+langchain-openai==0.3.28
+langchain-text-splitters==0.3.9
+langgraph==0.6.7
+langgraph-checkpoint==2.1.2
+langsmith==0.16.12
+
+# Retrieval and data
+faiss-cpu==1.16.1
+numpy==2.5.5
+pandas==3.1.2
+rapidfuzz==3.14.7
+docx2txt==0.10
+
+# Google Drive import
+google-auth==2.63.6
+google-api-python-client==2.204.1
+
+# Demo UI
+streamlit==1.68.0

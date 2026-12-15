@@ -1,0 +1,16 @@
+venv/
+notebooks
+__pycache__
+logs
+app_logs
+packages
+*.zip
+.env
+.env.*
+!.env.example
+temp_creds/
+temp_uploads/
+.coverage
+*.pem
+*credentials*.json
+*service_account*.json
